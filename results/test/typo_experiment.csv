@@ -1,0 +1,11 @@
+query_id,query_original,query_erro,query_corrigida,tipo_erro,termo_original,termo_erro,NDCG10_original,NDCG10_erro,NDCG10_corrigida,recuperacao,status
+PLAIN-102,Stopping Heart Disease in Childhood,Stopping Heart Disease in czhildhood,stopping heart disease in childhood,insercao,childhood,czhildhood,0.11538029521800254,0.0,0.11538029521800254,1.0,perda_observada
+PLAIN-1039,domoic acid,dmoic acid,domoic acid,remocao,domoic,dmoic,1.0,0.0,1.0,1.0,perda_observada
+PLAIN-1109,endocrine disruptors,endocrine dzsruptors,endocrine disruptors,substituicao,disruptors,dzsruptors,0.6046855387118412,0.6059848036189867,0.6046855387118412,,erro_nao_reduziu_desempenho
+PLAIN-1130,ergothioneine,egrothioneine,ergothioneine,transposicao,ergothioneine,egrothioneine,1.0,0.0,1.0,1.0,perda_observada
+PLAIN-1141,Evidence-based medicine,ezvidence-based medicine,evidence-based medicine,insercao,evidence,ezvidence,0.22009176629808017,0.13886244387355454,0.22009176629808017,1.0,perda_observada
+PLAIN-1151,factory farming practices,factory farming pactices,factory farming practices,remocao,practices,pactices,0.1681522864689108,0.11004588314904008,0.1681522864689108,1.0,perda_observada
+PLAIN-1172,fenugreek,fznugreek,fenugreek,substituicao,fenugreek,fznugreek,0.22009176629808017,0.0,0.22009176629808017,1.0,perda_observada
+PLAIN-1183,Finland,fniland,finland,transposicao,finland,fniland,0.2863459897524692,0.0,0.2863459897524692,1.0,perda_observada
+PLAIN-1203,folic acid,fzolic acid,folic acid,insercao,folic,fzolic,0.3589542101716347,0.0,0.3589542101716347,1.0,perda_observada
+PLAIN-1225,fructose,fuctose,fructose,remocao,fructose,fuctose,0.5363559634917963,0.0,0.5363559634917963,1.0,perda_observada

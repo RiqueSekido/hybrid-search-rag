@@ -42,13 +42,15 @@ def evaluate_queries(queries, qrels, rank_query):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("dataset", type=Path, help="Extracted NFCorpus directory")
-    parser.add_argument("--output", type=Path, default=Path("results/dev"))
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--split", choices=("dev", "test"), default="dev")
     parser.add_argument("--semantic", action="store_true", help="Also evaluate the bi-encoder")
     parser.add_argument("--cache-dir", type=Path, default=Path("data/embeddings"))
     args = parser.parse_args()
+    args.output = args.output or Path("results") / args.split
 
     try:
-        queries, qrels = load_queries(args.dataset, "dev")
+        queries, qrels = load_queries(args.dataset, args.split)
         preprocessor = TextPreprocessor(PREPROCESSING_CONFIGS[0])
         texts = load_document_texts(args.dataset)
         documents = {doc_id: preprocessor.process(text) for doc_id, text in texts.items()}
@@ -72,7 +74,7 @@ def main():
             metrics_by_model["semantic"] = metrics
             rankings_by_model["semantic"] = rankings
             index.metadata.update(
-                split="dev", mean_query_ms=semantic_ms, documents=len(texts)
+                split=args.split, mean_query_ms=semantic_ms, documents=len(texts)
             )
 
         for name, rankings in rankings_by_model.items():
@@ -84,7 +86,7 @@ def main():
     except (OSError, ValueError, KeyError, ImportError) as error:
         parser.error(str(error))
 
-    print(f"dev: {len(queries)} queries | {len(documents)} documents")
+    print(f"{args.split}: {len(queries)} queries | {len(documents)} documents")
     print(f"Vocabulary: {model.vocabulary_size} | Postings: {model.posting_count}")
     print(f"Index build: {build_seconds:.3f}s | Lexical mean query: {lexical_ms:.2f}ms")
     if args.semantic:

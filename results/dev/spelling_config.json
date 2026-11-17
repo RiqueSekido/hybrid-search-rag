@@ -1,0 +1,15 @@
+{
+  "split": "dev",
+  "kgram_size": 2,
+  "threshold": 0.2,
+  "corrected_ndcg10_by_threshold": {
+    "0.2": 0.3425271190818964,
+    "0.3": 0.3425271190818964,
+    "0.4": 0.33264067252336227
+  },
+  "dev_queries": 30,
+  "max_edit_distance": 2,
+  "edit_distance": "Levenshtein",
+  "tie_break": "edit distance, descending Jaccard, descending corpus TF, word",
+  "selection": "Sorted query ID; original NDCG10 > 0; longest known non-stopword; cyclic error type"
+}

@@ -1,0 +1,13 @@
+{
+  "split": "dev",
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "sentence_transformers": "5.7.0",
+  "max_input_tokens": 512,
+  "batch_size": 32,
+  "device": "cpu",
+  "queries": 324,
+  "scored_pairs": 16200,
+  "truncated_pairs": 1519,
+  "mean_query_ms": 4984.814999382622
+}

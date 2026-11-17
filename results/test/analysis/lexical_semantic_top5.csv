@@ -1,0 +1,61 @@
+query_id,query,model,doc_id,rank,score,relevance,title,query_terms_found,document_tokens
+PLAIN-1473,kohlrabi,lexical,MED-4455,1,11.551641156340544,1,"Glucoraphanin and 4-hydroxyglucobrassicin contents in seeds of 59 cultivars of broccoli, raab, kohlrabi, radish, cauliflower, brussels sprouts, kal...",kohlrabi,170
+PLAIN-1473,kohlrabi,lexical,MED-10,2,0.0,0,Statin Use and Breast Cancer Survival: A Nationwide Cohort Study from Finland,,262
+PLAIN-1473,kohlrabi,lexical,MED-1000,3,0.0,0,Neurobehavioral function and low-level exposure to brominated flame retardants in adolescents: a cross-sectional study,,365
+PLAIN-1473,kohlrabi,lexical,MED-1002,4,0.0,0,"Polybrominated diphenyl ethers (PBDEs), hydroxylated PBDEs (OH-PBDEs), and measures of thyroid function in second trimester pregnant women in California",,241
+PLAIN-1473,kohlrabi,lexical,MED-1003,5,0.0,0,In Utero and Childhood Polybrominated Diphenyl Ether (PBDE) Exposures and Neurodevelopment in the CHAMACOS Study,,254
+PLAIN-1473,kohlrabi,semantic,MED-3947,1,0.22023333609104156,0,Hibiscus anthocyanins rich extract-induced apoptotic cell death in human promyelocytic leukemia cells.,,243
+PLAIN-1473,kohlrabi,semantic,MED-4660,2,0.21731343865394592,0,Variability of iodine content in common commercially available edible seaweeds.,,188
+PLAIN-1473,kohlrabi,semantic,MED-3441,3,0.21563099324703217,0,Marine edible algae as disease preventers.,,129
+PLAIN-1473,kohlrabi,semantic,MED-3447,4,0.2127988040447235,0,Seaweed prevents breast cancer?,,165
+PLAIN-1473,kohlrabi,semantic,MED-5024,5,0.21249011158943176,0,Disseminated chlorellosis in a dog.,,145
+PLAIN-2081,shelf life,lexical,MED-4303,1,14.888168976531116,1,Oxidative stability and shelf-life evaluation of selected culinary oils.,life shelf,231
+PLAIN-2081,shelf life,lexical,MED-1182,2,11.615438492605135,0,Fruit and Soil Quality of Organic and Conventional Strawberry Agroecosystems,life shelf,264
+PLAIN-2081,shelf life,lexical,MED-2700,3,10.848875115453867,0,The effect of blood removal on oxidation and shelf life of broiler breast meat.,life shelf,324
+PLAIN-2081,shelf life,lexical,MED-2671,4,10.132013364735304,0,Microbiology of fresh and restructured lamb meat: a review.,life shelf,156
+PLAIN-2081,shelf life,lexical,MED-859,5,8.858097508199748,0,"gamma-Irradiation dose: effects on baby-leaf spinach ascorbic acid, carotenoids, folate, alpha-tocopherol, and phylloquinone concentrations.",life shelf,226
+PLAIN-2081,shelf life,semantic,MED-1378,1,0.4153980016708374,0,Longevity and diet. Myth or pragmatism?,life,216
+PLAIN-2081,shelf life,semantic,MED-2422,2,0.38626527786254883,0,A statistical regression model for the estimation of acrylamide concentrations in French fries for excess lifetime cancer risk assessment.,life,213
+PLAIN-2081,shelf life,semantic,MED-2510,3,0.3856244683265686,0,Comparative and meta-analytic insights into life extension via dietary restriction.,life,170
+PLAIN-2081,shelf life,semantic,MED-4715,4,0.3817516565322876,0,"Effects of date ( Phoenix dactylifera L., Medjool or Hallawi Variety) consumption by healthy subjects on serum glucose and lipid levels and on seru...",,328
+PLAIN-2081,shelf life,semantic,MED-1433,5,0.37324774265289307,0,Dietary Advanced Glycation End Products and Aging,,212
+PLAIN-1288,grapes,lexical,MED-1538,1,10.136298306560832,1,A premeal snack of raisins decreases mealtime food intake more than grapes in young children.,grapes,228
+PLAIN-1288,grapes,lexical,MED-1533,2,9.78866808605376,1,An after-school snack of raisins lowers cumulative food intake in young children.,grapes,248
+PLAIN-1288,grapes,lexical,MED-2085,3,7.078445023937504,0,"Antiplatelet, anticoagulant, and fibrinolytic activity in vitro of extracts from selected fruits and vegetables.",grapes,268
+PLAIN-1288,grapes,lexical,MED-2663,4,7.045412817946467,1,A berry thought-provoking idea: the potential role of plant polyphenols in the treatment of age-related cognitive disorders.,grapes,272
+PLAIN-1288,grapes,lexical,MED-1795,5,7.020840276787842,1,Fruit consumption and risk of type 2 diabetes: results from three prospective longitudinal cohort studies,grapes,275
+PLAIN-1288,grapes,semantic,MED-3200,1,0.4264225959777832,0,Prospective study of grapefruit intake and risk of breast cancer in postmenopausal women: the Multiethnic Cohort Study,,200
+PLAIN-1288,grapes,semantic,MED-3207,2,0.424967497587204,0,The grapefruit: an old wine in a new glass? Metabolic and cardiovascular perspectives,,156
+PLAIN-1288,grapes,semantic,MED-398,3,0.424967497587204,0,The grapefruit: an old wine in a new glass? Metabolic and cardiovascular perspectives,,156
+PLAIN-1288,grapes,semantic,MED-3210,4,0.42432209849357605,0,"The effects of daily consumption of grapefruit on body weight, lipids, and blood pressure in healthy, overweight adults.",,270
+PLAIN-1288,grapes,semantic,MED-2083,5,0.41413432359695435,0,"Grape juice, but not orange juice or grapefruit juice, inhibits human platelet aggregation.",grapes,241
+PLAIN-3026,Vitamin C-Enriched Bacon,lexical,MED-4976,1,12.398821352638599,0,"Airborne mutagens produced by frying beef, pork and a soy-based food.",bacon c,257
+PLAIN-3026,Vitamin C-Enriched Bacon,lexical,MED-1601,2,10.889457070865424,0,"Survey of naturally and conventionally cured commercial frankfurters, ham, and bacon for physio-chemical characteristics that affect bacterial growth.",bacon c,173
+PLAIN-3026,Vitamin C-Enriched Bacon,lexical,MED-5131,3,10.782969892485678,0,Vitamin B12 sources and bioavailability.,enriched vitamin,208
+PLAIN-3026,Vitamin C-Enriched Bacon,lexical,MED-5188,4,10.255329547533012,0,Meat intake and bladder cancer risk in 2 prospective cohort studies.,bacon,282
+PLAIN-3026,Vitamin C-Enriched Bacon,lexical,MED-4353,5,10.132310391615663,0,Effects of dietary proteins on plasma lipoprotein levels in normal subjects: interaction with dietary cholesterol.,c enriched,262
+PLAIN-3026,Vitamin C-Enriched Bacon,semantic,MED-3157,1,0.5115383863449097,0,Effect of vitamin C supplements on physical performance.,c vitamin,120
+PLAIN-3026,Vitamin C-Enriched Bacon,semantic,MED-4470,2,0.47832655906677246,2,"Effects of vitamins C and E on N-nitroso compound formation, carcinogenesis, and cancer.",c vitamin,168
+PLAIN-3026,Vitamin C-Enriched Bacon,semantic,MED-922,3,0.4629092216491699,0,The effect of vegetarian diet on selected essential nutrients in children.,vitamin,433
+PLAIN-3026,Vitamin C-Enriched Bacon,semantic,MED-981,4,0.44064590334892273,0,Plasma total homocysteine status of vegetarians compared with omnivores: a systematic review and meta-analysis.,vitamin,272
+PLAIN-3026,Vitamin C-Enriched Bacon,semantic,MED-904,5,0.43206584453582764,0,"A systematic review and meta-analysis of the effects of pasteurization on milk vitamins, and evidence for raw milk consumption and other health-rel...",c vitamin,279
+PLAIN-1537,low-carb diets,lexical,MED-4880,1,21.46778053488778,0,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",carb diets low,237
+PLAIN-1537,low-carb diets,lexical,MED-3149,2,7.554381611132344,0,Four therapeutic diets: adherence and acceptability.,diets low,225
+PLAIN-1537,low-carb diets,lexical,MED-3273,3,7.52502459656017,0,The low-methionine content of vegan diets may make methionine restriction feasible as a life extension strategy.,diets low,243
+PLAIN-1537,low-carb diets,lexical,MED-4353,4,7.309936192457729,0,Effects of dietary proteins on plasma lipoprotein levels in normal subjects: interaction with dietary cholesterol.,diets low,262
+PLAIN-1537,low-carb diets,lexical,MED-1257,5,7.302577950387162,0,Protein and coronary heart disease: the role of different protein sources.,diets low,171
+PLAIN-1537,low-carb diets,semantic,MED-4515,1,0.662327229976654,1,"The effect of a plant-based low-carbohydrate (""Eco-Atkins"") diet on body weight and blood lipid concentrations in hyperlipidemic subjects.",diets low,281
+PLAIN-1537,low-carb diets,semantic,MED-4880,2,0.6094472408294678,0,"Effects of very-low-carbohydrate (horsemeat- or beef-based) diets and restricted feeding on weight gain, feed and energy efficiency, as well as ser...",carb diets low,237
+PLAIN-1537,low-carb diets,semantic,MED-4514,3,0.5962386131286621,1,Low-carbohydrate diets and all-cause and cause-specific mortality: Two cohort Studies,diets low,325
+PLAIN-1537,low-carb diets,semantic,MED-1616,4,0.5870106816291809,1,Very-low-carbohydrate ketogenic diet v. low-fat diet for long-term weight loss: a meta-analysis of randomised controlled trials.,diets low,277
+PLAIN-1537,low-carb diets,semantic,MED-2586,5,0.5584242343902588,1,Systematic review and meta-analysis of clinical trials of the effects of low carbohydrate diets on cardiovascular risk factors.,diets low,210
+PLAIN-2470,Is Milk Good for Our Bones?,lexical,MED-4897,1,13.43344470004746,0,Milk consumption: aggravating factor of acne and promoter of chronic diseases of Western societies.,bones for is milk,236
+PLAIN-2470,Is Milk Good for Our Bones?,lexical,MED-4839,2,10.45335650204178,0,Migrating fish bone presenting as acute onset of neck lump.,bones for is our,180
+PLAIN-2470,Is Milk Good for Our Bones?,lexical,MED-4901,3,9.962711662185079,0,Antioxidant status in humans after consumption of blackberry (Rubus fruticosus L.) juices with and without defatted milk.,good milk,248
+PLAIN-2470,Is Milk Good for Our Bones?,lexical,MED-4396,4,9.743849862789114,0,Milk consumption and acne in adolescent girls.,for is milk our,201
+PLAIN-2470,Is Milk Good for Our Bones?,lexical,MED-1337,5,9.454568851382879,2,Milk intake and risk of hip fracture in men and women: a meta-analysis of prospective cohort studies.,for is milk our,264
+PLAIN-2470,Is Milk Good for Our Bones?,semantic,MED-1337,1,0.6237367391586304,2,Milk intake and risk of hip fracture in men and women: a meta-analysis of prospective cohort studies.,for is milk our,264
+PLAIN-2470,Is Milk Good for Our Bones?,semantic,MED-4682,2,0.5643675327301025,0,Calcium absorption in Australian osteopenic post-menopausal women: an acute comparative study of fortified soymilk to cows' milk.,for is milk,251
+PLAIN-2470,Is Milk Good for Our Bones?,semantic,MED-3228,3,0.563491702079773,1,Dietary protein and bone health: harmonizing conflicting theories.,is,205
+PLAIN-2470,Is Milk Good for Our Bones?,semantic,MED-1340,4,0.5622340440750122,2,Milk Consumption During Teenage Years and Risk of Hip Fractures in Older Adults,for is milk,301
+PLAIN-2470,Is Milk Good for Our Bones?,semantic,MED-4722,5,0.5375300645828247,1,Dietary protein and bone health: a systematic review and meta-analysis.,for is milk,254

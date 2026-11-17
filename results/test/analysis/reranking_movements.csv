@@ -1,0 +1,62 @@
+query_id,case,doc_id,relevance,rank_before,rank_after,hybrid_score,reranking_score,title
+PLAIN-1409,Maior ganho,MED-1958,1,37,1,0.03666450356911097,-4.027782917022705,Congener-specific levels of dioxins and dibenzofurans in U.S. food and estimated daily dioxin toxic equivalent intake.
+PLAIN-1409,Maior ganho,MED-3590,1,13,2,0.06432246998284734,-4.23785400390625,Male reproductive organs are at risk from environmental hazards
+PLAIN-1409,Maior ganho,MED-5073,0,15,3,0.0625,-4.859827995300293,Polyphenols and antioxidant properties of almond skins: influence of industrial processing.
+PLAIN-1409,Maior ganho,MED-4807,0,14,4,0.0625,-4.889963626861572,Presence and Characterization of Shiga Toxin-Producing Escherichia coli and Other Potentially Diarrheagenic E. coli Strains in Retail Meats
+PLAIN-1409,Maior ganho,MED-1598,0,38,5,0.035869565217391305,-5.0152997970581055,Cigarette Smoke Toxins Deposited on Surfaces: Implications for Human Health
+PLAIN-1409,Maior ganho,MED-1144,0,4,6,0.08834586466165413,-5.045269966125488,"Perceived risks of conventional and organic produce: pesticides, pathogens, and natural toxins."
+PLAIN-1409,Maior ganho,MED-1675,0,2,7,0.09090909090909091,-5.2560930252075195,"Industrial, not fruit fructose intake is associated with the severity of liver fibrosis in genotype 1 chronic hepatitis C patients."
+PLAIN-1409,Maior ganho,MED-1570,0,5,8,0.08333333333333333,-5.330511093139648,Ciguatera: recent advances but the risk remains.
+PLAIN-1409,Maior ganho,MED-1689,0,16,9,0.058823529411764705,-5.639157772064209,Effect of tomato industrial processing on phenolic profile and antiplatelet activity.
+PLAIN-1409,Maior ganho,MED-2650,1,27,10,0.04487179487179487,-5.667485237121582,Inadvertent exposure to xenoestrogens.
+PLAIN-1409,Maior ganho,MED-1697,0,9,11,0.07142857142857142,-6.062665939331055,"Effect of Tomato Industrial Processing (Different Hybrids, Paste, and Pomace) on Inhibition of Platelet Function In Vitro, Ex Vivo, and In Vivo"
+PLAIN-1409,Maior ganho,MED-4870,0,10,20,0.07142857142857142,-7.042405128479004,First detection of anatoxin-a in human and animal dietary supplements containing cyanobacteria.
+PLAIN-1409,Maior ganho,MED-4602,0,3,28,0.09090909090909091,-7.876805305480957,Manufactured uncertainty: protecting public health in the age of contested science and product defense.
+PLAIN-1409,Maior ganho,MED-3385,0,1,31,0.10512820512820513,-7.931492328643799,Popcorn-worker lung caused by corporate and regulatory negligence: an avoidable tragedy.
+PLAIN-1409,Maior ganho,MED-1572,0,7,34,0.07692307692307693,-8.152240753173828,Ciguatera fish poisoning. A southern California epidemic.
+PLAIN-1409,Maior ganho,MED-4799,0,6,35,0.08333333333333333,-8.229665756225586,"Clostridium difficile in Retail Meat Products, USA, 2007"
+PLAIN-1409,Maior ganho,MED-4976,0,8,40,0.07692307692307693,-8.653020858764648,"Airborne mutagens produced by frying beef, pork and a soy-based food."
+PLAIN-1320,Segundo maior ganho,MED-2760,1,9,1,0.09523809523809523,0.7552127838134766,Multivitamins in the Prevention of Cancer in Men: The Physicians’ Health Study II Randomized Controlled Trial
+PLAIN-1320,Segundo maior ganho,MED-4929,0,4,2,0.10499359795134443,0.1777501106262207,Vitamins E and C in the Prevention of Cardiovascular Disease in Men: The Physicians’ Health Study II Randomized Trial
+PLAIN-1320,Segundo maior ganho,MED-2758,1,6,3,0.09775641025641026,-2.0129566192626953,Multivitamins in the Prevention of Cardiovascular Disease in Men: The Physicians' Health Study II Randomized Controlled Trial
+PLAIN-1320,Segundo maior ganho,MED-1986,0,8,4,0.09523809523809523,-4.050284385681152,Long-term morbidity and mortality of overweight adolescents. A follow-up of the Harvard Growth Study of 1922 to 1935.
+PLAIN-1320,Segundo maior ganho,MED-2761,1,18,5,0.07313829787234043,-5.364431381225586,Who uses multivitamins? A cross-sectional study in the Physicians' Health Study.
+PLAIN-1320,Segundo maior ganho,MED-3932,0,21,6,0.06666666666666667,-6.234946250915527,Caffeine and risk of Parkinson disease in a large cohort of men and women
+PLAIN-1320,Segundo maior ganho,MED-5124,0,31,7,0.043478260869565216,-7.139717102050781,Egg Consumption and Cardiovascular Disease and Mortality The Physicians' Health Study
+PLAIN-1320,Segundo maior ganho,MED-761,0,2,8,0.10833333333333334,-7.34316873550415,The counseling practices of internists.
+PLAIN-1320,Segundo maior ganho,MED-4228,0,40,9,0.030303030303030304,-7.592851638793945,Circulating insulin-like growth factor (IGF) peptides and prostate cancer risk: a systematic review and meta-analysis
+PLAIN-1320,Segundo maior ganho,MED-728,0,7,10,0.09722222222222221,-7.609079360961914,Barriers to providing nutrition counseling cited by physicians: a survey of primary care practitioners.
+PLAIN-1320,Segundo maior ganho,MED-1549,0,5,13,0.10025062656641603,-7.908585548400879,Physicians' health habits are associated with lifestyle counseling for hypertensive patients.
+PLAIN-1320,Segundo maior ganho,MED-1053,0,10,15,0.09415584415584416,-8.551704406738281,Physician disclosure of healthy personal behaviors improves credibility and ability to motivate.
+PLAIN-1320,Segundo maior ganho,MED-1543,0,3,20,0.10795454545454546,-9.051456451416016,Patient-related diet and exercise counseling: do providers' own lifestyle habits matter?
+PLAIN-1320,Segundo maior ganho,MED-2112,0,1,27,0.12937062937062938,-9.774553298950195,How evidence-based medicine biases physicians against nutrition.
+PLAIN-1008,Métrica estável,MED-4668,0,4,1,0.08333333333333333,-5.27371883392334,Cretinism revisited.
+PLAIN-1008,Métrica estável,MED-1021,0,43,2,0.03125,-7.760824203491211,Management of diabetic retinopathy: a systematic review.
+PLAIN-1008,Métrica estável,MED-1019,0,39,3,0.03333333333333333,-8.8790283203125,Diabetic retinopathy.
+PLAIN-1008,Métrica estável,MED-1018,0,37,4,0.034482758620689655,-9.336292266845703,The effect of intensive diabetes treatment on the progression of diabetic retinopathy in insulin-dependent diabetes mellitus. The Diabetes Control ...
+PLAIN-1008,Métrica estável,MED-3937,0,40,5,0.03333333333333333,-9.512598037719727,Traumatic brain injuries in illustrated literature: experience from a series of over 700 head injuries in the Asterix comic books.
+PLAIN-1008,Métrica estável,MED-4694,0,10,6,0.06666666666666667,-9.530628204345703,Total visual blindness is protective against breast cancer.
+PLAIN-1008,Métrica estável,MED-1023,0,45,7,0.030303030303030304,-9.679181098937988,Optimal management of cytomegalovirus retinitis in patients with AIDS
+PLAIN-1008,Métrica estável,MED-1008,0,17,8,0.05263157894736842,-9.686582565307617,Peppermint oil (Mintoil) in the treatment of irritable bowel syndrome: a prospective double blind placebo-controlled randomized trial.
+PLAIN-1008,Métrica estável,MED-3319,0,26,9,0.043478260869565216,-9.74260425567627,Epidemiologic Investigation of Immune-Mediated Polyradiculoneuropathy among Abattoir Workers Exposed to Porcine Brain
+PLAIN-1008,Métrica estável,MED-3863,0,6,10,0.07692307692307693,-9.812084197998047,Sensitive skin: closing in on a physiological cause.
+PLAIN-1008,Métrica estável,MED-901,0,2,12,0.09090909090909091,-9.895668029785156,Cow's milk allergy is associated with recurrent otitis media during childhood.
+PLAIN-1008,Métrica estável,MED-1002,0,5,14,0.07692307692307693,-9.968433380126953,"Polybrominated diphenyl ethers (PBDEs), hydroxylated PBDEs (OH-PBDEs), and measures of thyroid function in second trimester pregnant women in California"
+PLAIN-1008,Métrica estável,MED-1000,0,3,18,0.08333333333333333,-10.125713348388672,Neurobehavioral function and low-level exposure to brominated flame retardants in adolescents: a cross-sectional study
+PLAIN-1008,Métrica estável,MED-1003,0,7,26,0.07142857142857142,-10.397640228271484,In Utero and Childhood Polybrominated Diphenyl Ether (PBDE) Exposures and Neurodevelopment in the CHAMACOS Study
+PLAIN-1008,Métrica estável,MED-1004,0,9,38,0.06666666666666667,-10.898420333862305,Diet Contributes Significantly to the Body Burden of PBDEs in the General U.S. Population
+PLAIN-1008,Métrica estável,MED-10,0,1,39,0.09090909090909091,-10.912881851196289,Statin Use and Breast Cancer Survival: A Nationwide Cohort Study from Finland
+PLAIN-1008,Métrica estável,MED-1519,0,8,43,0.07142857142857142,-11.05389404296875,Improved performance on clerical tasks associated with administration of peppermint odor.
+PLAIN-3085,Maior perda,MED-4575,0,12,1,0.09545454545454546,-2.284067392349243,Vitamin D: extraskeletal health.
+PLAIN-3085,Maior perda,MED-714,0,4,2,0.14090909090909093,-2.905496597290039,Towards prevention of vitamin D deficiency and beyond: knowledge gaps and research needs in vitamin D nutrition and public health.
+PLAIN-3085,Maior perda,MED-919,0,6,3,0.12916666666666665,-3.339733362197876,"Evaluation, treatment, and prevention of vitamin D deficiency: an Endocrine Society clinical practice guideline."
+PLAIN-3085,Maior perda,MED-716,0,9,4,0.10427807486631016,-4.327925682067871,VITAMIN D: A D-LIGHTFUL SOLUTION FOR HEALTH
+PLAIN-3085,Maior perda,MED-4573,2,2,5,0.14835164835164835,-4.3821916580200195,"Low Vitamin D Status: Definition, Prevalence, Consequences and Correction"
+PLAIN-3085,Maior perda,MED-4566,0,7,6,0.12681159420289856,-4.459749221801758,Taking vitamin D with the largest meal improves absorption and results in higher serum levels of 25-hydroxyvitamin D.
+PLAIN-3085,Maior perda,MED-3990,0,10,7,0.10025062656641603,-4.593400478363037,Vitamin D supplementation for prevention of mortality in adults.
+PLAIN-3085,Maior perda,MED-4872,0,5,8,0.13257575757575757,-5.536536693572998,Safety considerations and potential interactions of vitamins: should vitamins be considered drugs?
+PLAIN-3085,Maior perda,MED-961,0,15,9,0.08761904761904762,-5.794224739074707,Vitamin D(3) is more potent than vitamin D(2) in humans.
+PLAIN-3085,Maior perda,MED-3985,0,17,10,0.07291666666666666,-5.828708648681641,Vitamin D deficiency treated by consuming UVB-irradiated mushrooms
+PLAIN-3085,Maior perda,MED-3988,0,3,11,0.14583333333333331,-5.858881950378418,Vitamin D2 Is as Effective as Vitamin D3 in Maintaining Circulating Concentrations of 25-Hydroxyvitamin D
+PLAIN-3085,Maior perda,MED-4570,2,1,12,0.14835164835164835,-5.901066780090332,Vitamin D supplement doses and serum 25-hydroxyvitamin D in the range associated with cancer prevention.
+PLAIN-3085,Maior perda,MED-3987,0,8,18,0.12549019607843137,-6.943643093109131,Comparison of vitamin D2 and vitamin D3 supplementation in raising serum 25-hydroxyvitamin D status: a systematic review and meta-analysis

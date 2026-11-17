@@ -3,3 +3,4 @@ data/
 /results/dev/*.csv
 .venv/
 .env
+/tmp/

@@ -1,0 +1,228 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "max_tokens": 1024,
+  "language": "English",
+  "generations": [
+    {
+      "query_id": "PLAIN-68",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 966,
+        "prompt_tokens": 8,
+        "total_tokens": 974
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-68",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 1925,
+        "total_tokens": 1989
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2450",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 724,
+        "prompt_tokens": 6,
+        "total_tokens": 730
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2450",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 460,
+        "prompt_tokens": 1741,
+        "total_tokens": 2201
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-153",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 817,
+        "prompt_tokens": 8,
+        "total_tokens": 825
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-153",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 138,
+        "prompt_tokens": 2260,
+        "total_tokens": 2398
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2850",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 452,
+        "prompt_tokens": 11,
+        "total_tokens": 463
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2850",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 2560,
+        "total_tokens": 2625
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2750",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 719,
+        "prompt_tokens": 10,
+        "total_tokens": 729
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2750",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 298,
+        "prompt_tokens": 2719,
+        "total_tokens": 3017
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-270",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 441,
+        "prompt_tokens": 11,
+        "total_tokens": 452
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-270",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 77,
+        "prompt_tokens": 2073,
+        "total_tokens": 2150
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2470",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 724,
+        "prompt_tokens": 8,
+        "total_tokens": 732
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2470",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 269,
+        "prompt_tokens": 2301,
+        "total_tokens": 2570
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-2430",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 1022,
+        "prompt_tokens": 9,
+        "total_tokens": 1031
+      },
+      "finish_reason": "length"
+    },
+    {
+      "query_id": "PLAIN-2430",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 319,
+        "prompt_tokens": 2733,
+        "total_tokens": 3052
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-238",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 1060,
+        "prompt_tokens": 9,
+        "total_tokens": 1069
+      },
+      "finish_reason": "length"
+    },
+    {
+      "query_id": "PLAIN-238",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 306,
+        "prompt_tokens": 1299,
+        "total_tokens": 1605
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-3342",
+      "condition": "A",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 747,
+        "prompt_tokens": 8,
+        "total_tokens": 755
+      },
+      "finish_reason": "stop"
+    },
+    {
+      "query_id": "PLAIN-3342",
+      "condition": "B",
+      "model": "gemini-3.5-flash-lite",
+      "usage": {
+        "completion_tokens": 212,
+        "prompt_tokens": 1810,
+        "total_tokens": 2022
+      },
+      "finish_reason": "stop"
+    }
+  ]
+}
