@@ -114,9 +114,38 @@ parâmetros; os passos 5 a 10 produzem a avaliação final no test.
    python rag_experiment.py data/nfcorpus --endpoint https://generativelanguage.googleapis.com/v1beta/openai/chat/completions --model gemini-3.5-flash-lite --max-tokens 1024 --delay 5
    ```
 
-9. As notas das respostas (0, 1 ou 2 em fidelidade, completude, utilidade e
-   rastreabilidade) foram propostas com apoio de IA e validadas por um integrante,
-   diretamente em `results/test/rag_experiment.csv`.
+9. Avaliação da geração por dois avaliadores independentes, sem identificação da condição.
+   As notas vão de 0 a 2 em fidelidade, completude, utilidade e rastreabilidade, cada uma
+   com justificativa.
+
+   a. Gere as planilhas. As 20 respostas são embaralhadas (seed 42) e a condição A/B é
+      ocultada. `contextos_top5.md` traz os Top-5 de cada consulta, usados para julgar a
+      fidelidade das duas condições.
+
+      ```powershell
+      python rag_blind_eval.py export data/nfcorpus
+      ```
+
+      Saídas em `results/test/avaliacao/`: `avaliador_1.csv`, `avaliador_2.csv`,
+      `contextos_top5.md` e `chave_anonimizacao.csv`. A chave só é aberta depois que as duas
+      planilhas estiverem completas.
+
+   b. Cada integrante preenche sozinho a sua planilha (separador `;`, abre no Excel). A
+      rastreabilidade é avaliada em todas as respostas, para não revelar a condição, e o
+      script a registra como N/A na condição A.
+
+   c. Junte as avaliações:
+
+      ```powershell
+      python rag_blind_eval.py merge
+      ```
+
+      O script grava a concordância por critério em `results/test/rag_concordancia.csv`
+      (concordância exata e kappa de Cohen com pesos quadráticos) e as notas de cada
+      avaliador em `avaliacao/avaliacoes_individuais.csv`. Se houver divergências, ele as
+      lista em `avaliacao/divergencias.csv`. Os dois preenchem juntos `nota_consenso` e
+      `justificativa_consenso`, e o `merge` é executado de novo. Então as notas finais são
+      gravadas em `results/test/rag_experiment.csv`.
 
 10. Análises por consulta usadas no relatório (casos lexical × semântico, reranking e RAG):
 

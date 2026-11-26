@@ -130,11 +130,24 @@ def main():
 
     rag = {(r["query_id"],r["condition"]):r for r in read_csv(args.results/"rag_experiment.csv")}
     criteria = ("fidelidade","completude","utilidade","rastreabilidade")
-    text += ["## Avaliação do RAG", "",
-             "As notas foram propostas com apoio de IA e validadas por um integrante. "
-             "A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos "
-             "Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.", "",
-             "| Condição | Fidelidade | Completude | Utilidade | Rastreabilidade |",
+    agreement_path = args.results/"rag_concordancia.csv"
+    text += ["## Avaliação do RAG", ""]
+    if agreement_path.exists():
+        text += ["Dois integrantes avaliaram as 20 respostas de forma independente, embaralhadas e sem "
+                 "a condição. As citações de doc_ids em B ainda permitem inferir a condição. "
+                 "As divergências foram resolvidas por consenso. A fidelidade de A e B usa os mesmos "
+                 "Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.", "",
+                 "| Critério | n | Concordância exata | Kappa ponderado |", "|---|---:|---:|---:|"]
+        text += [f"| {r['criterio']} | {r['n']} | {float(r['concordancia_exata']):.2f} | "
+                 f"{float(r['kappa_ponderado']):.2f} |" if r["kappa_ponderado"] else
+                 f"| {r['criterio']} | {r['n']} | {float(r['concordancia_exata']):.2f} | N/A |"
+                 for r in read_csv(agreement_path)]
+        text.append("")
+    else:
+        text += ["As notas foram propostas com apoio de IA e validadas por um integrante. "
+                 "A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos "
+                 "Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.", ""]
+    text += ["| Condição | Fidelidade | Completude | Utilidade | Rastreabilidade |",
              "|---|---:|---:|---:|---:|"]
     for condition in "AB":
         averages=[]
@@ -150,10 +163,14 @@ def main():
          "A resposta A aproxima prevenção de declínio cognitivo de redução de atrofia. B cita MED-994 e MED-980 "
          "e contrapõe MED-986 sobre cognição. A evidência que permite essa distinção chegou ao contexto. "
          "A fidelidade sobe de 1 para 2. A também atingiu o limite de geração, uma limitação adicional."),
-        ("Pouca diferença na conclusão", "PLAIN-270",
-         "A e B concluem que chá cafeinado contribui para hidratação nas condições usuais. MED-4331 "
-         "chegou ao contexto e sustenta as doses citadas por B. Completude e utilidade permanecem em 2, "
-         "enquanto B torna a evidência rastreável e reduz extrapolações."),
+        ("Pouca diferença na conclusão", "PLAIN-2450",
+         "A e B concluem que a segurança dos orgânicos depende do aspecto considerado: menos resíduos de "
+         "pesticidas e menor risco de bactérias resistentes, sem diferença consistente em contaminação "
+         "bacteriana. Completude e utilidade permanecem em 2. A diferença está na fidelidade, que sobe de "
+         "1 para 2: A acrescenta afirmações sobre normas regulatórias e segurança aguda que os cinco "
+         "documentos não sustentam, enquanto B restringe-se a MED-1140, MED-1178 e MED-1179 e explicita a "
+         "falta de evidência clínica. MED-1173, relevante com grau 2, chegou ao contexto, mas não foi "
+         "citado; MED-1178 é o único relevante usado na resposta."),
         ("RAG não resolve a necessidade", "PLAIN-238",
          "B descreve fontes de exposição, mas não quantifica a carga corporal pedida. MED-4739 é relevante "
          "e chegou à posição 2 após estar na posição 31 do híbrido. MED-2391 mede contaminação em alimentos, "

@@ -1,0 +1,5 @@
+﻿criterio,n,concordancia_exata,kappa_ponderado
+fidelidade,20,1.0000,1.0000
+completude,20,0.9000,0.7368
+utilidade,20,0.9000,0.8333
+rastreabilidade,10,1.0000,

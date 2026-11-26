@@ -288,12 +288,19 @@ MED-4570 e MED-4573 ocupam as duas primeiras posições híbridas com grau 2. O 
 
 ## Avaliação do RAG
 
-As notas foram propostas com apoio de IA e validadas por um integrante. A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.
+Dois integrantes avaliaram as 20 respostas de forma independente, embaralhadas e sem a condição. As citações de doc_ids em B ainda permitem inferir a condição. As divergências foram resolvidas por consenso. A fidelidade de A e B usa os mesmos Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.
+
+| Critério | n | Concordância exata | Kappa ponderado |
+|---|---:|---:|---:|
+| fidelidade | 20 | 1.00 | 1.00 |
+| completude | 20 | 0.90 | 0.74 |
+| utilidade | 20 | 0.90 | 0.83 |
+| rastreabilidade | 10 | 1.00 | N/A |
 
 | Condição | Fidelidade | Completude | Utilidade | Rastreabilidade |
 |---|---:|---:|---:|---:|
-| A | 0.70 | 1.80 | 1.30 | N/A |
-| B | 1.90 | 1.80 | 1.80 | 2.00 |
+| A | 0.70 | 1.80 | 1.20 | N/A |
+| B | 1.90 | 1.70 | 1.90 | 2.00 |
 
 As 20 respostas analisadas usam limite de 1.024 tokens nas duas condições. Duas respostas de A terminaram pelo limite de geração.
 
@@ -365,9 +372,9 @@ Before turning to supplements, you can get plenty of B vitamins through a balanc
 ### The Bottom Line
 B vitamins are essential maintenance tools for your brain. If you are deficient, correcting that deficiency is critical for preventing cognitive decline. However, if your levels are already normal, popping a high-dose B-complex vitamin is unlikely to reverse aging or supercharge your memory on its own.
 
-- fidelidade 1. MED-994 e MED-980 sustentam redução de atrofia em grupos estudados. A conclusão sobre prevenir declínio cognitivo e recomendações de subgrupos excedem esses resultados, considerando a ressalva de MED-986.
-- completude 2. Discute mecanismo, ensaio, subgrupos e limitações com conclusão completa. A API registrou termino pelo limite de geracao.
-- utilidade 1. Fornece contexto relevante, mas aproxima redução de atrofia de prevenção clínica com maior certeza que a evidência permite.
+- fidelidade 1. Avaliador 1: A redução da atrofia nos grupos avaliados encontra respaldo em MED-994 e MED-980. A ressalva de MED-986 impede concluir que haja prevenção do declínio cognitivo ou justificar recomendações específicas para subgrupos. Avaliador 2: MED-994 e MED-980 sustentam a menor atrofia nos grupos estudados. Contudo, MED-986 limita as inferências sobre prevenção do declínio cognitivo e recomendações para subgrupos.
+- completude 2. Avaliador 1: Aborda os mecanismos de ação das vitaminas B, os resultados de pesquisas, os grupos potencialmente beneficiados e as limitações da suplementação, encerrando com uma conclusão diretamente relacionada à pergunta. Avaliador 2: Aborda a função das vitaminas B, a homocisteína, os resultados sobre atrofia cerebral, os grupos de interesse e os cuidados com suplementação.
+- utilidade 1. Avaliador 1: Oferece informações relevantes, mas confere à menor atrofia um significado clínico mais conclusivo do que os dados autorizam. Avaliador 2: Ajuda a identificar os grupos potencialmente beneficiados, mas a associação entre redução da atrofia e prevenção do declínio cognitivo exige maior cautela.
 - rastreabilidade N/A. Sem contexto externo fornecido.
 
 Resposta B
@@ -381,65 +388,85 @@ However, regarding overall cognitive function and the prevention of dementia, th
 * While low vitamin B-12 status is associated with more rapid cognitive decline [MED-5128], a systematic review and meta-analysis of randomized controlled trials found that B-vitamin supplementation does not appear to improve cognitive function in individuals with or without existing cognitive impairment [MED-986]. 
 * Further trials are still required to determine if B-vitamin supplementation can actually prevent the progression to dementia or delay the development of Alzheimer's disease [MED-994, MED-980, MED-5128, MED-986].
 
-- fidelidade 2. MED-994 e MED-980 sustentam atrofia e homocisteína; MED-5128 é observacional e MED-986 sustenta a ressalva sobre cognição.
-- completude 2. Distingue atrofia, associação de B12 e incerteza sobre progressão à demência.
-- utilidade 2. Responde com população e desfechos definidos, incluindo a necessidade de novos ensaios.
-- rastreabilidade 2. As afirmações principais estão associadas a doc_ids dos cinco documentos fornecidos.
+- fidelidade 2. Avaliador 1: MED-994 e MED-980 dão suporte aos resultados de atrofia e homocisteína, enquanto MED-5128 apresenta dados observacionais e MED-986 justifica a prudência quanto aos efeitos cognitivos. Avaliador 2: Os achados de atrofia e homocisteína são fundamentados por MED-994 e MED-980; MED-5128 fornece evidências observacionais, e MED-986 recomenda cautela na interpretação cognitiva.
+- completude 2. Avaliador 1: Separa os resultados referentes à atrofia e à vitamina B12 das dúvidas sobre a evolução para demência. Avaliador 2: Aborda a redução da atrofia cerebral em idosos com comprometimento cognitivo leve e as incertezas sobre cognição e prevenção de demência.
+- utilidade 2. Avaliador 1: Delimita os desfechos e a população estudada, além de assinalar a necessidade de novos ensaios. Avaliador 2: Delimita os possíveis benefícios a populações e desfechos específicos, evitando apresentar a suplementação como prevenção comprovada da demência.
+- rastreabilidade 2. Avaliador 1: As afirmações sobre atrofia cerebral, homocisteína e desempenho cognitivo são acompanhadas de referências aos MED-994, MED-980, MED-5128 e MED-986. Avaliador 2: Os resultados sobre atrofia cerebral e homocisteína remetem a MED-994 e MED-980; a discussão cognitiva também cita MED-5128 e MED-986.
 
-### Pouca diferença na conclusão em PLAIN-270
+### Pouca diferença na conclusão em PLAIN-2450
 
-Is Caffeinated Tea Really Dehydrating?
+Are Organic Foods Safer?
 
-A e B concluem que chá cafeinado contribui para hidratação nas condições usuais. MED-4331 chegou ao contexto e sustenta as doses citadas por B. Completude e utilidade permanecem em 2, enquanto B torna a evidência rastreável e reduz extrapolações.
+A e B concluem que a segurança dos orgânicos depende do aspecto considerado: menos resíduos de pesticidas e menor risco de bactérias resistentes, sem diferença consistente em contaminação bacteriana. Completude e utilidade permanecem em 2. A diferença está na fidelidade, que sobe de 1 para 2: A acrescenta afirmações sobre normas regulatórias e segurança aguda que os cinco documentos não sustentam, enquanto B restringe-se a MED-1140, MED-1178 e MED-1179 e explicita a falta de evidência clínica. MED-1173, relevante com grau 2, chegou ao contexto, mas não foi citado; MED-1178 é o único relevante usado na resposta.
 
-Contexto enviado: MED-4331, MED-5245, MED-878, MED-1645, MED-1642. P@5 0.20, Recall@5 0.0192, Hit@5 1.
+Contexto enviado: MED-1140, MED-1178, MED-1144, MED-1179, MED-1173. P@5 0.40, Recall@5 0.0526, Hit@5 1.
 
 | Documento enviado | Lexical | Semântico | Híbrido | Reranking |
 |---|---:|---:|---:|---:|
-| MED-4331 | 1 | 1 | 1 | 1 |
-| MED-5245 | 16 | 2 | 3 | 2 |
-| MED-878 | 62 | 13 | 22 | 3 |
-| MED-1645 | 11 | 5 | 4 | 4 |
-| MED-1642 | 53 | 20 | 32 | 5 |
+| MED-1140 | 2 | 4 | 3 | 1 |
+| MED-1178 | 1 | 3 | 1 | 2 |
+| MED-1144 | 6 | 2 | 4 | 3 |
+| MED-1179 | 3 | 1 | 2 | 4 |
+| MED-1173 | 4 | 10 | 6 | 5 |
 
 Resposta A
 
-The short answer is **no, caffeinated tea is not dehydrating under normal circumstances.** 
+The short answer is **no, organic foods are not inherently "safer"** than conventionally grown foods in terms of acute toxicity or the risk of foodborne illness. Both types of food must meet the same rigorous federal safety standards. 
 
-For a long time, the common belief was that because caffeine is a diuretic (something that makes you pee), drinking caffeinated beverages like tea and coffee would cause your body to lose more fluid than you were taking in. 
+However, "safer" can mean different things depending on whether you are talking about chemical residues, nutritional content, or environmental impact. 
 
-However, modern science has debunked this myth. Here is what you need to know:
+Here is a breakdown of what the science says about the safety of organic versus conventional foods:
 
-### 1. The Fluid Balance
-While caffeine *does* have a mild diuretic effect, the water content in a cup of tea far outweighs the fluid lost from that effect. When you drink a cup of tea, you are still adding a significant amount of water to your body. Studies comparing water consumption to caffeinated beverage consumption have found no significant differences in hydration status.
+### 1. Pesticide Residues
+* **The Difference:** Organic farming generally prohibits the use of synthetic pesticides, fertilizers, and GMOs. Instead, it relies on natural substances (such as copper sulfate or pyrethrins). 
+* **What the Science Says:** Organic foods **do** have significantly lower levels of synthetic pesticide residues compared to conventional foods. 
+* **The Safety Angle:** Both organic and conventional foods fall well below the safety limits for pesticide residues established by regulatory bodies like the EPA (Environmental Protection Agency) and the FDA (Food and Drug Administration). Major health organizations, including the American Academy of Pediatrics, note that while the long-term cumulative effects of low-level pesticide exposure are still being studied, current levels on conventional foods are generally considered safe for the general population.
 
-### 2. The "Tolerance" Factor
-Your body builds a tolerance to caffeine. If you are a regular tea or coffee drinker, your body adapts to the mild diuretic effect, meaning it doesn't flush out fluids as aggressively as it might in someone who never consumes caffeine.
+### 2. Bacteria and Foodborne Illness (E. coli, Salmonella)
+* **The Difference:** Organic farmers often use animal manure as fertilizer rather than synthetic chemical fertilizers.
+* **What the Science Says:** Studies show **no consistent difference** in the rates of bacterial contamination (such as *E. coli* or *Salmonella*) between organic and conventional produce and meats. 
+* **The Safety Angle:** Foodborne illness is primarily driven by how food is handled, washed, stored, and cooked, rather than how it was grown. Proper washing is essential for both organic and conventional produce.
 
-### 3. Does it count toward your daily water intake?
-**Yes.** Health experts generally agree that caffeinated tea counts toward your daily fluid intake. If you drink four cups of tea a day, those four cups contribute to keeping you hydrated. 
+### 3. Antibiotic-Resistant Bacteria
+* **The Difference:** Organic livestock cannot be treated with routine antibiotics. Conventional livestock often receive antibiotics to prevent disease and promote growth.
+* **What the Science Says:** The routine use of antibiotics in conventional agriculture contributes to the rise of antibiotic-resistant bacteria, which is a major public health concern. 
+* **The Safety Angle:** Organic meat and dairy pose a **lower risk** of contributing to antibiotic resistance, making organic options arguably "safer" on a macro, public-health scale, even if the meat on your plate isn't inherently safer to eat today.
 
-### Are there any exceptions?
-Tea *can* have a mild dehydrating effect in specific scenarios:
-* **Extreme excess:** If you are consuming massive amounts of caffeine (e.g., 500–600 mg or more at once, which is equivalent to 10+ cups of tea), it can act as a more significant diuretic.
-* **As a workout drink:** Drinking heavily caffeinated beverages *instead* of water while doing intense, dehydrating exercise in the heat is not recommended, though a moderate cup of tea beforehand is usually fine.
+### 4. Nutrition
+* **The Science Says:** Major reviews (such as a large Stanford University study) have found **little to no significant nutritional differences** between organic and conventional foods. Both provide similar levels of vitamins, minerals, and macronutrients. Some studies suggest organic crops may have slightly higher levels of antioxidants, but researchers generally agree these differences are minor and do not have a measurable impact on human health.
 
-### The Bottom Line
-Enjoy your Earl Grey, English Breakfast, or green tea. It contributes to your daily hydration. However, if you are looking for pure, unadulterated hydration with zero additives, plain water is still the gold standard.
+---
 
-- fidelidade 1. MED-4331 sustenta hidratação semelhante nas doses estudadas. Tolerância, 500 a 600 mg e recomendações para exercício excedem os cinco documentos.
-- completude 2. Responde à pergunta e explica a conclusão sobre ingestão habitual.
-- utilidade 2. A conclusão principal é diretamente útil, embora os limites adicionais precisem de outras fontes.
+### The Takeaway
+If your primary concern is **acute safety** (avoiding food poisoning or acute toxicity), organic and conventional foods are equally safe. 
+
+You might choose organic if you want to:
+* Minimize your daily exposure to synthetic pesticide residues.
+* Support farming practices that avoid synthetic fertilizers and reduce agricultural runoff.
+* Reduce the spread of antibiotic-resistant bacteria through meat production.
+
+Ultimately, public health experts emphasize that **eating a diet rich in fruits and vegetables—whether organic or conventional—is far more important for your health** than whether or not those fruits and vegetables are organic.
+
+- fidelidade 1. Avaliador 1: MED-1140 e MED-1178 respaldam a menor presença de resíduos e as diferenças de resistência bacteriana. As afirmações amplas sobre segurança aguda e normas regulatórias ultrapassam o escopo investigado. Avaliador 2: A redução de resíduos e as diferenças na resistência bacteriana são sustentadas por MED-1140 e MED-1178. Generalizações sobre regulamentação e segurança aguda excedem a investigação.
+- completude 2. Avaliador 1: Discute resíduos, patógenos, resistência bacteriana e nutrição, encerrando a análise. Avaliador 2: Diferencia segurança microbiológica, resíduos de pesticidas, resistência bacteriana e aspectos nutricionais dos alimentos orgânicos e convencionais.
+- utilidade 2. A distinção entre resíduos de pesticidas, contaminação bacteriana e resistência a antibióticos ajuda a compreender diferentes aspectos da segurança dos alimentos orgânicos. Apesar dessa utilidade, as conclusões gerais sobre segurança aguda e regulamentação exigem cautela; a nota 2 privilegia a abrangência informativa da resposta.
 - rastreabilidade N/A. Sem contexto externo fornecido.
 
 Resposta B
 
-Based on the provided documents, caffeinated tea is not dehydrating [MED-4331]. A randomized controlled trial found no significant differences between black tea (providing 168 or 252 mg of caffeine) and water for any blood or urine measurements, leading to the conclusion that black tea offers similar hydrating properties to water [MED-4331].
+Based on the provided documents, whether organic foods are safer depends on the specific safety aspect being considered:
 
-- fidelidade 2. MED-4331 sustenta a comparação de chá preto e água com 168 e 252 mg de cafeína.
-- completude 2. Inclui a conclusão, as doses e as medidas de sangue e urina utilizadas.
-- utilidade 2. Responde de modo direto e verificável nas condições estudadas.
-- rastreabilidade 2. As afirmações principais estão associadas a doc_ids dos cinco documentos fornecidos.
+* **Pesticide Residues:** Organic foods generally contain fewer agrochemical residues and present a lower risk of contamination with detectable pesticide residues compared to conventional produce [MED-1140, MED-1178]. Consumption of organic diets is associated with reduced exposure to pesticides and lower urinary pesticide levels in children [MED-1178, MED-1179]. However, actual levels of contamination in both food types are generally well below acceptable limits [MED-1140], and differences in the risk of exceeding maximum allowed limits are small [MED-1178]. 
+* **Antibiotic-Resistant Bacteria:** The risk for isolating bacteria resistant to three or more antibiotics has been found to be higher in conventional chicken and pork than in organic alternatives [MED-1178].
+* **Other Contaminants and Pathogens:** There are no identified differences between organic and conventional foods regarding environmental contaminants like heavy metals [MED-1140]. Additionally, the risks for *Escherichia coli* contamination and bacterial contamination in retail chicken and pork do not differ significantly based on farming methods [MED-1178]. Evidence is extremely limited or inconclusive regarding other hazards such as biological pesticides, endogenous plant toxins, pathogenic microorganisms, and mycotoxins [MED-1140]. 
+* **Clinical Health Outcomes:** Human studies have found no significant differences between populations consuming organic versus conventional foods regarding clinical allergic outcomes (such as eczema, wheeze, or atopic sensitization) or symptomatic *Campylobacter* infection [MED-1178]. Furthermore, studies in adults have not identified clinically meaningful differences in biomarker or nutrient levels [MED-1178], and there are no well-powered human studies directly demonstrating overall health benefits or disease protection from an organic diet [MED-1179].
+
+In summary, while organic foods may reduce exposure to pesticide residues and antibiotic-resistant bacteria [MED-1178, MED-1179], current scientific evidence is insufficient to conclude that "organic" automatically equals "safe" in a generalized manner [MED-1140].
+
+- fidelidade 2. Avaliador 1: MED-1140, MED-1178 e MED-1179 respaldam os resultados sobre resíduos, resistência bacteriana e a limitação das evidências clínicas. Avaliador 2: Os resultados relativos a resíduos, resistência bacteriana e insuficiência de evidências clínicas encontram fundamento em MED-1140, MED-1178 e MED-1179.
+- completude 2. Avaliador 1: Contempla contaminação, resíduos, resistência de bactérias e resultados clínicos. Avaliador 2: Compara resíduos de pesticidas, bactérias resistentes, outros contaminantes e desfechos clínicos, reconhecendo as lacunas das evidências.
+- utilidade 2. Avaliador 1: Esclarece que a avaliação de segurança varia conforme o desfecho considerado. Avaliador 2: Permite distinguir a redução de determinadas exposições da demonstração de benefícios clínicos ou de maior segurança global.
+- rastreabilidade 2. Avaliador 1: As comparações sobre resíduos de pesticidas, resistência bacteriana, contaminação e desfechos clínicos são acompanhadas de referências aos MED-1140, MED-1178 e MED-1179, presentes na lista de evidências. Avaliador 2: As comparações sobre resíduos, resistência bacteriana e desfechos clínicos são vinculadas a MED-1140, MED-1178 e MED-1179 ao longo da resposta.
 
 ### RAG não resolve a necessidade em PLAIN-238
 
@@ -509,9 +536,9 @@ How chemically contaminated are we? **Ubiquitously, but mostly at very low doses
 
 Chemical contamination is now a fundamental baseline condition of modern human life. You cannot completely avoid it through diet or lifestyle alone, because these chemicals are in the rain
 
-- fidelidade 0. MED-2391 e MED-4739 sustentam exposição, mas não a universalidade, percentuais de PFAS e BPA, microplásticos e a maioria das cifras centrais apresentadas.
-- completude 1. Aborda exposição e dano, mas termina em frase incompleta ao atingir o limite. A API registrou termino pelo limite de geracao.
-- utilidade 1. Explica a ideia de carga corporal, porém introduz muitos números sem suporte no conjunto e deixa o fechamento cortado.
+- fidelidade 0. Avaliador 1: MED-2391 e MED-4739 evidenciam a existência de exposição, sem confirmar sua universalidade, os percentuais relativos a PFAS e BPA, as afirmações sobre microplásticos ou a maior parte dos números citados. Avaliador 2: MED-2391 e MED-4739 demonstram exposição, mas não estabelecem que seja universal nem sustentam os percentuais de PFAS e BPA, as alegações sobre microplásticos e a maioria dos valores apresentados.
+- completude 1. Avaliador 1: Descreve diferentes tipos de exposição química e seus possíveis efeitos sobre a saúde, mas a frase final é interrompida, deixando a conclusão incompleta. Avaliador 2: Apresenta categorias de contaminantes, fontes de exposição e possíveis efeitos sobre a saúde, mas termina com uma frase incompleta.
+- utilidade 1. Avaliador 1: Introduz o conceito de carga corporal, porém a interrupção e os diversos números sem respaldo comprometem seu valor informativo. Avaliador 2: Introduz o conceito de carga corporal e exemplos de exposição, porém as estimativas sem referências específicas e a interrupção do texto limitam sua interpretação.
 - rastreabilidade N/A. Sem contexto externo fornecido.
 
 Resposta B
@@ -521,8 +548,8 @@ Based on the provided documents, contemporary reproductive-aged women, their off
 * **Food Contamination:** Persistent organic pollutants (POPs)—including perfluorinated compounds (PFCs), organochlorine pesticides (such as DDT and its metabolites, endosulfans, and aldrin), and polychlorinated biphenyls (PCBs)—have been detected in U.S. food samples (such as catfish, salmon, yogurt, potatoes, and olive oil) despite product bans [MED-2391]. Additionally, catfish feed and its ingredients (such as soybean meal) have been found to be contaminated with PCDDs and PCDFs [MED-1957], and caramel colorings manufactured with ammonia catalysts can contain 2- and 4-methylimidazole contaminants [MED-2994].
 * **Daily Exposures and Vulnerable Populations:** Reproductive-aged women and unborn children face an "unprecedented onslaught of toxicant exposures from myriad sources in their day-to-day life," including gestational consumption of contaminated seafood containing mercury [MED-4739]. Furthermore, developmental and daily environmental exposures to common chemicals and pollutants (such as cigarette smoke and dioxin-like compounds) are linked to potential long-term health consequences, including impacts on the developing immune system, reproductive, metabolic, and neurodegenerative diseases [MED-2493, MED-2493].
 
-- fidelidade 2. MED-2391, MED-1957, MED-2994, MED-4739 e MED-2493 sustentam as fontes de exposição e os efeitos descritos.
-- completude 1. Enumera exposições, mas não quantifica a carga corporal nem explicita que os textos não permitem estimar a magnitude global.
-- utilidade 1. Ajuda a identificar fontes de exposição, mas responde parcialmente à magnitude da contaminação humana.
-- rastreabilidade 2. As afirmações principais estão associadas a doc_ids dos cinco documentos fornecidos.
+- fidelidade 2. Avaliador 1: As formas de exposição e os efeitos mencionados são respaldados por MED-2391, MED-1957, MED-2994, MED-4739 e MED-2493. Avaliador 2: MED-2391, MED-1957, MED-2994, MED-4739 e MED-2493 fundamentam as vias de exposição e os efeitos descritos.
+- completude 1. Avaliador 1: Enumera diferentes vias de exposição, sem dimensionar a carga corporal ou esclarecer que os estudos não permitem estimar sua magnitude global. Avaliador 2: Identifica contaminantes, fontes de exposição e populações vulneráveis, sem estimar a magnitude da carga química corporal ou explicitar os limites dessa estimativa.
+- utilidade 1. Avaliador 1: Esclarece as fontes de exposição, mas atende parcialmente à pergunta sobre a extensão da contaminação. Avaliador 2: Ajuda a reconhecer fontes de exposição química, mas não esclarece suficientemente quanto essas exposições representam em termos de contaminação corporal.
+- rastreabilidade 2. Avaliador 1: A resposta vincula os exemplos de contaminação alimentar e exposição ambiental aos MED-2391, MED-1957, MED-2994, MED-4739 e MED-2493. A repetição do último identificador é redundante, mas não impede sua localização. Avaliador 2: As informações sobre contaminantes alimentares remetem a MED-2391, MED-1957 e MED-2994; as exposições e possíveis efeitos à saúde são associados a MED-4739 e MED-2493.
 
