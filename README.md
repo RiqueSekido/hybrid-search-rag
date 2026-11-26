@@ -186,4 +186,5 @@ metadados (`semantic_metadata.json`, `reranking_metadata.json`, `rrf_config.json
 `rag_generation_metadata.json`), as métricas de recuperação do RAG e, em `analysis/`, as evidências usadas no relatório. Os JSONs de
 `results/dev` registram as escolhas feitas no dev.
 
-O relatório está em `output/pdf/relatorio_ri_t2.pdf`.
+O relatório está em `output/pdf/relatorio_ri_t2.pdf`. A versão editável é
+`output/relatorio_ri_t2.docx`: edite no Word e exporte de novo para PDF no mesmo caminho.
