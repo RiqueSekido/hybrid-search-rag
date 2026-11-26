@@ -5,6 +5,7 @@ import csv
 import json
 from pathlib import Path
 from statistics import mean
+from time import perf_counter
 
 from evaluation import QueryMetrics, evaluate_at_10
 from hybrid import HybridResult, reciprocal_rank_fusion
@@ -55,11 +56,19 @@ def main():
     try:
         _, qrels = load_queries(args.dataset, args.split)
         query_ids = sorted(qrels)
-        lexical = load_ranking_ids(args.results / "results_lexical.csv", query_ids)
+        lexical_rows = load_rankings(args.results / "results_lexical.csv", query_ids)
+        lexical = {q: [row.document_id for row in rows] for q, rows in lexical_rows.items()}
         semantic = load_ranking_ids(args.results / "results_semantic.csv", query_ids)
         baselines = {
             name: {q: evaluate_at_10(ranking[q], qrels[q]) for q in query_ids}
             for name, ranking in (("lexical", lexical), ("semantic", semantic))
+        }
+        # The exported lexical Top-100 is padded with score-zero documents when
+        # BM25 matches fewer than 100. Those were not retrieved, so they must not
+        # receive an RRF contribution from the lexical system.
+        lexical_retrieved = {
+            q: [row.document_id for row in rows if row.score > 0]
+            for q, rows in lexical_rows.items()
         }
 
         candidates = CANDIDATE_K
@@ -72,7 +81,11 @@ def main():
         ndcg_by_k = {}
         best_ndcg = -1.0
         for k in candidates:
-            rankings = {q: reciprocal_rank_fusion((lexical[q], semantic[q]), k) for q in query_ids}
+            rankings, times = {}, []
+            for q in query_ids:
+                start = perf_counter()
+                rankings[q] = reciprocal_rank_fusion((lexical_retrieved[q], semantic[q]), k)
+                times.append(perf_counter() - start)
             metrics = {
                 q: evaluate_at_10([result.document_id for result in rankings[q][:10]], qrels[q])
                 for q in query_ids
@@ -82,11 +95,13 @@ def main():
             if ndcg > best_ndcg:
                 selected_k, best_ndcg = k, ndcg
                 best_rankings, best_metrics = rankings, metrics
+                fusion_ms = mean(times) * 1000
 
         export_rankings(args.results, "hybrid", best_rankings, qrels)
         metrics_by_model = {**baselines, "hybrid": best_metrics}
         export_metrics(args.results, metrics_by_model)
-        report = {"split": args.split, "selected_k": selected_k, "mean_ndcg10_by_k": ndcg_by_k}
+        report = {"split": args.split, "selected_k": selected_k, "mean_ndcg10_by_k": ndcg_by_k,
+                  "mean_fusion_ms": fusion_ms}
         (args.results / "rrf_config.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8"
         )
@@ -95,7 +110,7 @@ def main():
 
     for k, ndcg in ndcg_by_k.items():
         print(f"k={k:>3} | {args.split} NDCG@10: {ndcg:.6f}")
-    print(f"Selected k: {selected_k}")
+    print(f"Selected k: {selected_k} | mean fusion time: {fusion_ms:.3f} ms/query")
     print(f"{'Model':<10} {'P@10':>9} {'Recall@10':>9} {'MAP@10':>9} {'NDCG@10':>9}")
     for name, metrics in metrics_by_model.items():
         averages = [mean(getattr(row, field) for row in metrics.values())

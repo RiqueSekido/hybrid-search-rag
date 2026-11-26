@@ -1,192 +1,160 @@
-# Busca lexical no NFCorpus
+# Busca híbrida e RAG no NFCorpus
 
-Requer Python 3.10 ou superior. O baseline usa somente a biblioteca padrão.
+Trabalho Prático 2 de SCC0282 Recuperação de Informação (ICMC/USP, 2º semestre de 2026).
+O projeto implementa e avalia um pipeline de recuperação no NFCorpus/BEIR: BM25 sobre
+índice invertido próprio, correção ortográfica, busca semântica com bi-encoder, fusão
+RRF, reranking com cross-encoder e geração aumentada por recuperação (RAG).
 
-1. Baixe o [NFCorpus oficial do BEIR](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip).
-2. Extraia para `data/nfcorpus`. Esse diretório deve conter `corpus.jsonl`, `queries.jsonl` e `qrels/dev.tsv`.
-3. Execute:
+## Integrantes
+
+| Nome | Nº USP |
+|---|---|
+| Henrique Yukio Sekido | 14614564 |
+| Didrick Chancel Lignina Ndombi | 14822368 |
+
+## Componentes e modelos
+
+| Etapa | Escolha |
+|---|---|
+| Pré-processamento | Título + texto, minúsculas, tokens `[a-z]+`, sem remoção de stopwords, sem stemming/lematização (biblioteca padrão) |
+| Modelo lexical | BM25 (k1 = 1,2; b = 0,75) sobre índice invertido implementado do zero ([bm25.py](bm25.py)) |
+| Correção ortográfica | Bigramas com marcadores de fronteira, filtro de Jaccard (limiar 0,2, escolhido no dev) e distância de Levenshtein ≤ 2 |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2`, revisão `c9745ed1`, 384 dimensões, normalização L2, cosseno |
+| Fusão | Reciprocal Rank Fusion dos Top-100, k = 10 (escolhido no dev entre 10, 60 e 100) |
+| Reranking | `cross-encoder/ms-marco-MiniLM-L6-v2`, revisão `233902d2`, Top-50 do híbrido |
+| LLM | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) pela API gratuita, temperatura 0, até 1.024 tokens, respostas em inglês |
+
+## Ambiente utilizado
+
+- **Linguagem:** Python 3.12.10 (o código requer Python 3.10 ou superior).
+- **Bibliotecas:** sentence-transformers 5.7.0, transformers 5.23.0, PyTorch 2.15.0 (build CPU)
+  e NumPy 2.5.5. O índice invertido, o BM25, a correção ortográfica, o RRF e as métricas usam
+  somente a biblioteca padrão.
+- **Hardware:** notebook com Windows 11, CPU Intel Core i7-1255U (10 núcleos) e 16 GB de RAM.
+  Bi-encoder e cross-encoder rodaram em CPU. A LLM roda nos servidores do Google, que não
+  informam o hardware. Não houve custo de API.
+
+## Instalação
 
 ```powershell
-python search.py data/nfcorpus
-python search.py data/nfcorpus --query-id ID_DA_CONSULTA
-```
-
-O comando seleciona uma consulta do dev e mostra até dez documentos com correspondência lexical.
-A saída inclui o grau de relevância (zero para documentos sem julgamento), as estatísticas
-do índice e os tempos de indexação e consulta.
-
-O baseline reaproveita o BM25 do T1 (k1=1.2, b=0.75). Usa título e texto, tokens
-alfabéticos em minúsculas, sem remoção de stopwords ou stemming. O ranking percorre
-as listas dos termos da consulta e ordena os documentos que receberam score.
-
-## Avaliacao lexical em lote
-
-```powershell
-python evaluate_lexical.py data/nfcorpus --output results/dev
-```
-
-O comando avalia todas as consultas de `qrels/dev.tsv` e gera
-`results_lexical.csv` e `metrics_per_query.csv`. Quando ha menos de 100
-candidatos lexicais, completa o ranking com documentos de score zero, em ordem
-de ID. O preenchimento nao usa os julgamentos de relevancia e examina no maximo
-100 IDs da lista ordenada. As metricas usam exatamente o ranking exportado.
-
-A AP@10 usa como denominador todos os relevantes nos qrels. O NDCG@10 usa
-ganho linear e o ranking ideal de todos os julgamentos da consulta. O comando
-tambem exibe as medias e os tempos de indexacao e consulta.
-
-## Busca semantica e comparacao no dev
-
-```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python evaluate_lexical.py data/nfcorpus --semantic --output results/dev
 ```
 
-O comando avalia os dois modelos sobre as mesmas consultas e julgamentos.
-Gera os dois rankings Top-100 e um `metrics_per_query.csv` com ambos os modelos.
-O bi-encoder inicial e all-MiniLM-L6-v2. A busca usa cosseno por produto
-escalar de vetores normalizados em L2. O primeiro uso baixa o modelo e
-salva os embeddings em `data/embeddings`; as execucoes seguintes reutilizam
-o cache quando o corpus e a configuracao sao os mesmos.
-O arquivo `semantic_metadata.json` registra revisao do modelo, versoes,
-dimensao, limite de tokens, truncamento e tempos.
+Baixe o [NFCorpus oficial do BEIR](https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/nfcorpus.zip)
+e extraia em `data/nfcorpus`. A pasta deve conter `corpus.jsonl`, `queries.jsonl` e
+`qrels/` com `dev.tsv` e `test.tsv`.
 
-## Busca hibrida com RRF
+Arquivos grandes não fazem parte da entrega e são gerados pelos scripts: os embeddings dos
+documentos ficam em `data/embeddings` (cache identificado por hash do corpus e da
+configuração), e os modelos são baixados do Hugging Face no primeiro uso. O índice
+invertido é construído em memória a cada execução (menos de 1 s).
 
-Depois de exportar os rankings lexical e semantico do dev, execute:
+## Ordem de execução
 
-```powershell
-python evaluate_hybrid.py data/nfcorpus --results results/dev
-```
+Todos os comandos rodam na raiz do projeto. Os passos 1 a 4 usam o dev para escolher
+parâmetros; os passos 5 a 10 produzem a avaliação final no test.
 
-O script funde os Top-100, testa k=10, 60 e 100 pelo NDCG@10 medio do dev
-e grava o vencedor em `rrf_config.json`. Empates favorecem o menor k.
-A saida inclui `results_hybrid.csv` e atualiza `metrics_per_query.csv`
-com lexical, semantico e hibrido.
+**Ajustes no dev**
 
-## Reranking no dev
+1. Rankings lexical e semântico do dev (o primeiro uso gera os embeddings, cerca de 3 min em CPU):
 
-Com os tres rankings do dev ja gerados, execute:
+   ```powershell
+   python evaluate_lexical.py data/nfcorpus --split dev --semantic --output results/dev
+   ```
 
-```powershell
-python evaluate_reranking.py data/nfcorpus --limit 1
-python evaluate_reranking.py data/nfcorpus --results results/dev
-```
+2. Escolha do k do RRF (grava `results/dev/rrf_config.json`):
 
-O primeiro comando verifica uma consulta sem alterar os CSVs. A execucao
-completa usa o cross-encoder MS MARCO MiniLM-L6-v2, treinado para ranking de
-texto, e pontua pares de consulta com titulo e texto dos 50 primeiros
-documentos hibridos. Empates preservam a ordem hibrida. Da posicao 51 em
-diante, o CSV conserva a ordem e o score RRF. Os scores das duas faixas
-correspondem a etapas diferentes.
+   ```powershell
+   python evaluate_hybrid.py data/nfcorpus --split dev
+   ```
 
-A execucao completa grava `results_reranking.csv`, atualiza
-`metrics_per_query.csv` com os quatro metodos e registra revisao, limite de
-tokens, pares truncados e tempo medio em `reranking_metadata.json`.
-Use `--revision` para fixar a revisao registrada ao reproduzir o experimento.
+3. Reranking no dev (opcional, só para conferência; cerca de 25 min em CPU):
 
-## Avaliação final no test
+   ```powershell
+   python evaluate_reranking.py data/nfcorpus --split dev
+   ```
 
-Com a configuração de RRF já escolhida no dev, execute na ordem:
+4. O limiar de Jaccard é escolhido no dev dentro do próprio passo 6.
 
-```powershell
-python evaluate_lexical.py data/nfcorpus --split test --semantic
-python evaluate_hybrid.py data/nfcorpus --split test
-python evaluate_reranking.py data/nfcorpus --split test
-```
+**Avaliação final no test**
 
-Os três comandos gravam em `results/test`. A fusão lê o k fixado em
-`results/dev/rrf_config.json` e avalia apenas esse valor. O último comando
-grava os quatro métodos no CSV de métricas por consulta. Os embeddings
-dos documentos podem ser reutilizados entre os splits.
+5. Lexical, semântico, híbrido (com o k do dev) e reranking (cerca de 25 min em CPU):
 
-## Experimento com e sem RAG
+   ```powershell
+   python evaluate_lexical.py data/nfcorpus --split test --semantic
+   ```
 
-```powershell
-python rag_experiment.py data/nfcorpus
-```
+   ```powershell
+   python evaluate_hybrid.py data/nfcorpus --split test
+   ```
 
-O comando extrai os Top-5 do reranking para as dez perguntas fixas do test,
-prepara os 20 prompts em `rag_prompts.csv` e calcula P@5, Recall@5 e Hit@5
-em `rag_retrieval_metrics.csv`.
+   ```powershell
+   python evaluate_reranking.py data/nfcorpus --split test
+   ```
 
-Para gerar as respostas, informe o modelo e o endereco completo de um
-endpoint compativel com Chat Completions. Defina `RAG_API_KEY` no ambiente
-se o endpoint exigir autenticacao.
+6. Experimento de correção ortográfica (escolhe o limiar no dev e avalia 10 consultas do test):
 
-```powershell
-python rag_experiment.py data/nfcorpus --endpoint URL_DO_ENDPOINT --model ID_DO_MODELO
-```
+   ```powershell
+   python evaluate_typos.py data/nfcorpus
+   ```
 
-A rodada principal usa temperatura zero e limite de 1.024 tokens nas duas
-condicoes. O padrao do script e 1.024 tokens. O endpoint precisa aceitar esses parametros e comportar os cinco
-documentos completos mais a resposta. Cada resposta e salva no CSV de
-progresso durante a execucao. O arquivo final e `rag_experiment.csv`. As
-notas ficam prontas para preenchimento humano. Para fidelidade de A, use
-como evidencia os documentos da condicao B da mesma pergunta.
+7. Prompts do RAG e métricas de recuperação (P@5, Recall@5, Hit@5):
 
-## Correção ortográfica
+   ```powershell
+   python rag_experiment.py data/nfcorpus
+   ```
 
-```powershell
-python evaluate_typos.py data/nfcorpus
-```
+8. Geração das respostas. Defina `RAG_API_KEY` no ambiente ou num arquivo `.env` na raiz
+   (o `.env` nunca deve ser entregue). Se `results/test/rag_experiment.csv` já existir,
+   mova-o antes; use `--resume` para retomar uma execução interrompida.
 
-O dicionário usa os tokens da coleção antes de stemming. O corretor gera
-candidatos pelo índice de bigramas com marcadores de fronteira, filtra por
-Jaccard e escolhe pela distância de Levenshtein, com máximo de duas operações.
-Empates usam Jaccard, frequência no corpus e ordem alfabética.
+   ```powershell
+   python rag_experiment.py data/nfcorpus --endpoint https://generativelanguage.googleapis.com/v1beta/openai/chat/completions --model gemini-3.5-flash-lite --max-tokens 1024 --delay 5
+   ```
 
-O limiar de Jaccard é escolhido entre 0,2, 0,3 e 0,4 em 30 consultas do dev,
-pelo NDCG@10 médio das consultas corrigidas. Empates favorecem o menor limiar.
-A seleção das consultas é determinística por ID, exige NDCG@10 original
-positivo e altera o maior termo conhecido elegível. Os tipos de erro alternam
-entre inserção, remoção, substituição e transposição. Cada alteração deve
-produzir uma palavra ausente do dicionário. A escolha não depende da perda
-causada pelo erro nem do sucesso da correção no test.
+9. As notas das respostas (0, 1 ou 2 em fidelidade, completude, utilidade e
+   rastreabilidade) foram propostas com apoio de IA e validadas por um integrante,
+   diretamente em `results/test/rag_experiment.csv`.
 
-O CSV `results/test/typo_experiment.csv` contém as três consultas,
-os NDCG@10 e a fração de perda recuperada por consulta. Quando o erro não
-reduz o NDCG@10, a recuperação fica vazia e o status registra esse caso.
-O experimento é separado dos demais rankings e usa somente o BM25.
+10. Análises por consulta usadas no relatório (casos lexical × semântico, reranking e RAG):
 
-## Rodada principal de RAG e avaliação validada
+    ```powershell
+    python analyze_results.py data/nfcorpus
+    ```
 
-O modelo escolhido foi Gemini 3.5 Flash-Lite, pela API gratuita, com respostas
-em inglês, temperatura zero, limite de 1.024 tokens e intervalo de cinco
-segundos entre chamadas. A chave pode ser definida em RAG_API_KEY no ambiente
-ou no arquivo .env na raiz do projeto.
+Para inspecionar uma consulta isolada no BM25: `python search.py data/nfcorpus --query-id ID`.
 
-```powershell
-python rag_experiment.py data/nfcorpus --endpoint https://generativelanguage.googleapis.com/v1beta/openai/chat/completions --model gemini-3.5-flash-lite --max-tokens 1024 --delay 5
-```
+## Decisões de implementação
 
-Para uma execução interrompida, use o mesmo comando com --resume. Para repetir
-uma rodada completa, arquive primeiro seus resultados em outro diretório.
-Duas respostas sem RAG ainda atingiram o teto de
-1.024 tokens. Os metadados registram o motivo de término por resposta.
+- **Ranking lexical:** a consulta percorre apenas as posting lists dos seus termos. Quando o
+  BM25 encontra menos de 100 documentos, o CSV é completado com documentos de score zero em
+  ordem de ID, sem usar qrels, para manter 100 linhas por consulta. Esses documentos não
+  foram recuperados e por isso **não entram na fusão RRF**.
+- **Métricas:** P@10, Recall@10, AP@10 e NDCG@10 por consulta. Relevante = grau > 0; o Recall
+  e a AP dividem pelo total de relevantes nos qrels; o NDCG usa ganho linear e ranking ideal
+  com todos os julgamentos. A média de AP10 em `metrics_per_query.csv` é o MAP@10 reportado.
+- **RRF:** `RRF(d) = Σ 1/(k + rank_s(d))`, com posições a partir de 1; empates no dev
+  favorecem o menor k. O tempo médio da fusão fica em `rrf_config.json`.
+- **Reranking:** o cross-encoder pontua consulta + título + texto dos 50 primeiros documentos
+  híbridos (máximo de 512 tokens, com truncamento registrado). Empates preservam a ordem
+  híbrida. Da posição 51 em diante, a ordem e o score RRF são mantidos.
+- **Correção ortográfica:** dicionário com os termos da coleção antes de stemming. As 10
+  consultas do test são escolhidas por ordem de ID entre as de NDCG@10 original positivo,
+  alterando o maior termo elegível. Os tipos de erro alternam entre inserção, remoção,
+  substituição e transposição, e cada erro gera um termo fora do dicionário.
+- **RAG:** as 10 perguntas são sorteadas com `random.Random(42)` entre as 42 perguntas do
+  test e conferidas contra a lista do enunciado. A condição A recebe só a pergunta; a B
+  recebe a pergunta e os Top-5 após o reranking, com doc_ids.
 
-As notas preliminares por IA foram validadas pelo usuário e incorporadas ao
-rag_experiment.csv. A condição era visível na pré-avaliação, sem avaliação
-cega ou evidência de dois avaliadores independentes.
+## Arquivos de resultados
 
-## Análises por consulta
+Os sete arquivos padronizados ficam em `results/test`: `results_lexical.csv`,
+`results_semantic.csv`, `results_hybrid.csv`, `results_reranking.csv`,
+`metrics_per_query.csv`, `typo_experiment.csv` e `rag_experiment.csv`. Também estão lá os
+metadados (`semantic_metadata.json`, `reranking_metadata.json`, `rrf_config.json`,
+`rag_generation_metadata.json`), as métricas de recuperação do RAG e, em `analysis/`, as evidências usadas no relatório. Os JSONs de
+`results/dev` registram as escolhas feitas no dev.
 
-```powershell
-python analyze_results.py data/nfcorpus
-```
-
-O comando seleciona os três maiores ganhos de cada método entre lexical e
-semântico e os dois maiores ganhos, um caso de métrica estável e a maior
-perda do reranking. Empates seguem a ordem de query_id. As tabelas incluem
-scores, graus de relevância, títulos e mudanças de posição. As interpretações
-dos casos atuais são acompanhadas das evidências extraídas dos arquivos.
-
-O texto de apoio ao relatório fica em
-results/test/analysis/analise_resultados.md. O mesmo diretório contém as
-evidências dos Top-5, os movimentos de ranking e as posições dos documentos
-de contexto nos quatro métodos para três casos de RAG.
-
-A entrega deve incluir os sete CSVs de results/test com os nomes padronizados.
-Os arquivos de histórico documentam rodadas anteriores e podem ser
-preservados fora do pacote final. O PDF do relatório, os dados dos autores
-e a descrição do hardware ainda precisam ser completados.
+O relatório está em `output/pdf/relatorio_ri_t2.pdf`.

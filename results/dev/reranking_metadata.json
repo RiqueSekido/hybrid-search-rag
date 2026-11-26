@@ -8,6 +8,6 @@
   "device": "cpu",
   "queries": 324,
   "scored_pairs": 16200,
-  "truncated_pairs": 1519,
-  "mean_query_ms": 4984.814999382622
+  "truncated_pairs": 1383,
+  "mean_query_ms": 4813.602053395125
 }

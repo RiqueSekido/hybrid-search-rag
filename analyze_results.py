@@ -130,8 +130,8 @@ def main():
 
     rag = {(r["query_id"],r["condition"]):r for r in read_csv(args.results/"rag_experiment.csv")}
     criteria = ("fidelidade","completude","utilidade","rastreabilidade")
-    text += ["## Avaliação do RAG validada pelo usuário", "",
-             "As notas preliminares por IA foram validadas pelo usuário nesta conversa. "
+    text += ["## Avaliação do RAG", "",
+             "As notas foram propostas com apoio de IA e validadas por um integrante. "
              "A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos "
              "Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.", "",
              "| Condição | Fidelidade | Completude | Utilidade | Rastreabilidade |",

@@ -6,8 +6,8 @@ Os casos são selecionados automaticamente pelas diferenças de NDCG@10. As inte
 |---|---:|---:|---:|---:|
 | lexical | 0.2173 | 0.1477 | 0.1176 | 0.3067 |
 | semantic | 0.2433 | 0.1550 | 0.1108 | 0.3167 |
-| hybrid | 0.2502 | 0.1665 | 0.1306 | 0.3414 |
-| reranking | 0.2498 | 0.1638 | 0.1378 | 0.3546 |
+| hybrid | 0.2542 | 0.1735 | 0.1334 | 0.3465 |
+| reranking | 0.2498 | 0.1646 | 0.1380 | 0.3546 |
 
 ## Lexical e semântico
 
@@ -189,16 +189,16 @@ NDCG@10 híbrido 0.0000, reranking 0.4226, diferença +0.4226.
 
 | Documento | Grau | Antes | Depois | Título |
 |---|---:|---:|---:|---|
-| MED-1958 | 1 | 37 | 1 | Congener-specific levels of dioxins and dibenzofurans in U.S. food and estimated daily dioxin toxic equivalent intake. |
+| MED-1958 | 1 | 36 | 1 | Congener-specific levels of dioxins and dibenzofurans in U.S. food and estimated daily dioxin toxic equivalent intake. |
 | MED-3590 | 1 | 13 | 2 | Male reproductive organs are at risk from environmental hazards |
 | MED-5073 | 0 | 15 | 3 | Polyphenols and antioxidant properties of almond skins: influence of industrial processing. |
 | MED-4807 | 0 | 14 | 4 | Presence and Characterization of Shiga Toxin-Producing Escherichia coli and Other Potentially Diarrheagenic E. coli Strains in Retail Meats |
-| MED-1598 | 0 | 38 | 5 | Cigarette Smoke Toxins Deposited on Surfaces: Implications for Human Health |
+| MED-1598 | 0 | 37 | 5 | Cigarette Smoke Toxins Deposited on Surfaces: Implications for Human Health |
 | MED-1144 | 0 | 4 | 6 | Perceived risks of conventional and organic produce: pesticides, pathogens, and natural toxins. |
 | MED-1675 | 0 | 2 | 7 | Industrial, not fruit fructose intake is associated with the severity of liver fibrosis in genotype 1 chronic hepatitis C patients. |
 | MED-1570 | 0 | 5 | 8 | Ciguatera: recent advances but the risk remains. |
 | MED-1689 | 0 | 16 | 9 | Effect of tomato industrial processing on phenolic profile and antiplatelet activity. |
-| MED-2650 | 1 | 27 | 10 | Inadvertent exposure to xenoestrogens. |
+| MED-2650 | 1 | 26 | 10 | Inadvertent exposure to xenoestrogens. |
 | MED-1697 | 0 | 9 | 11 | Effect of Tomato Industrial Processing (Different Hybrids, Paste, and Pomace) on Inhibition of Platelet Function In Vitro, Ex Vivo, and In Vivo |
 | MED-4870 | 0 | 10 | 20 | First detection of anatoxin-a in human and animal dietary supplements containing cyanobacteria. |
 | MED-4602 | 0 | 3 | 28 | Manufactured uncertainty: protecting public health in the age of contested science and product defense. |
@@ -242,23 +242,23 @@ NDCG@10 híbrido 0.0000, reranking 0.0000, diferença +0.0000.
 
 | Documento | Grau | Antes | Depois | Título |
 |---|---:|---:|---:|---|
-| MED-4668 | 0 | 4 | 1 | Cretinism revisited. |
-| MED-1021 | 0 | 43 | 2 | Management of diabetic retinopathy: a systematic review. |
-| MED-1019 | 0 | 39 | 3 | Diabetic retinopathy. |
-| MED-1018 | 0 | 37 | 4 | The effect of intensive diabetes treatment on the progression of diabetic retinopathy in insulin-dependent diabetes mellitus. The Diabetes Control ... |
-| MED-3937 | 0 | 40 | 5 | Traumatic brain injuries in illustrated literature: experience from a series of over 700 head injuries in the Asterix comic books. |
-| MED-4694 | 0 | 10 | 6 | Total visual blindness is protective against breast cancer. |
-| MED-1023 | 0 | 45 | 7 | Optimal management of cytomegalovirus retinitis in patients with AIDS |
-| MED-1008 | 0 | 17 | 8 | Peppermint oil (Mintoil) in the treatment of irritable bowel syndrome: a prospective double blind placebo-controlled randomized trial. |
-| MED-3319 | 0 | 26 | 9 | Epidemiologic Investigation of Immune-Mediated Polyradiculoneuropathy among Abattoir Workers Exposed to Porcine Brain |
-| MED-3863 | 0 | 6 | 10 | Sensitive skin: closing in on a physiological cause. |
-| MED-901 | 0 | 2 | 12 | Cow's milk allergy is associated with recurrent otitis media during childhood. |
-| MED-1002 | 0 | 5 | 14 | Polybrominated diphenyl ethers (PBDEs), hydroxylated PBDEs (OH-PBDEs), and measures of thyroid function in second trimester pregnant women in California |
-| MED-1000 | 0 | 3 | 18 | Neurobehavioral function and low-level exposure to brominated flame retardants in adolescents: a cross-sectional study |
-| MED-1003 | 0 | 7 | 26 | In Utero and Childhood Polybrominated Diphenyl Ether (PBDE) Exposures and Neurodevelopment in the CHAMACOS Study |
-| MED-1004 | 0 | 9 | 38 | Diet Contributes Significantly to the Body Burden of PBDEs in the General U.S. Population |
-| MED-10 | 0 | 1 | 39 | Statin Use and Breast Cancer Survival: A Nationwide Cohort Study from Finland |
-| MED-1519 | 0 | 8 | 43 | Improved performance on clerical tasks associated with administration of peppermint odor. |
+| MED-4668 | 0 | 2 | 1 | Cretinism revisited. |
+| MED-899 | 0 | 33 | 2 | Milk-induced pulmonary disease in infants (Heiner syndrome). |
+| MED-3621 | 0 | 42 | 3 | Dental X-rays and Risk of Meningioma |
+| MED-3937 | 0 | 20 | 4 | Traumatic brain injuries in illustrated literature: experience from a series of over 700 head injuries in the Asterix comic books. |
+| MED-4694 | 0 | 5 | 5 | Total visual blindness is protective against breast cancer. |
+| MED-3023 | 0 | 34 | 6 | Relationship between the prenatal exposure to low-level of mercury and the size of a newborn's cerebellum. |
+| MED-3354 | 0 | 38 | 7 | Lip colour affects perceived sex typicality and attractiveness of human faces. |
+| MED-5135 | 0 | 26 | 8 | West syndrome in an infant with vitamin B12 deficiency in the absence of macrocytic anaemia. |
+| MED-3319 | 0 | 13 | 9 | Epidemiologic Investigation of Immune-Mediated Polyradiculoneuropathy among Abattoir Workers Exposed to Porcine Brain |
+| MED-3863 | 0 | 3 | 10 | Sensitive skin: closing in on a physiological cause. |
+| MED-901 | 0 | 1 | 11 | Cow's milk allergy is associated with recurrent otitis media during childhood. |
+| MED-900 | 0 | 6 | 16 | Cow's milk allergy in Thai children. |
+| MED-2036 | 0 | 10 | 17 | Sensitivity-related illness: the escalating pandemic of allergy, food intolerance and chemical sensitivity. |
+| MED-3355 | 0 | 9 | 20 | Recent fat intake modulates fat taste sensitivity in lean and overweight subjects. |
+| MED-3761 | 0 | 8 | 33 | General practice consultations: is there any point in being positive? |
+| MED-1519 | 0 | 4 | 41 | Improved performance on clerical tasks associated with administration of peppermint odor. |
+| MED-4883 | 0 | 7 | 49 | [Flatufonia--or the musical anus]. |
 
 O NDCG@10 permanece zero, mas os documentos mudam. Portanto, estabilidade da métrica não significa estabilidade do ranking. O Top-10 continua sem documentos julgados relevantes.
 
@@ -286,9 +286,9 @@ NDCG@10 híbrido 1.0000, reranking 0.2372, diferença -0.7628.
 
 MED-4570 e MED-4573 ocupam as duas primeiras posições híbridas com grau 2. O reranker promove materiais amplos sobre vitamina D sem grau positivo e rebaixa esses dois documentos. A afinidade temática dos títulos promovidos não coincide com a relevância atribuída nos qrels.
 
-## Avaliação do RAG validada pelo usuário
+## Avaliação do RAG
 
-As notas preliminares por IA foram validadas pelo usuário nesta conversa. A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.
+As notas foram propostas com apoio de IA e validadas por um integrante. A condição estava visível durante a pré-avaliação. A fidelidade de A e B usa os mesmos Top-5 como evidência. Rastreabilidade em A é N/A e fica fora da média.
 
 | Condição | Fidelidade | Completude | Utilidade | Rastreabilidade |
 |---|---:|---:|---:|---:|
